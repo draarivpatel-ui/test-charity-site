@@ -23,7 +23,7 @@
    ],
    [
     "Donate link",
-    "javascript:alert(1)"
+    "https://example.org/donate"
    ],
    [
     "Welcome message",
@@ -43,7 +43,7 @@
    ],
    [
     "Saturday",
-    "8 am to 11 am",
+    "8 am to 10 am",
     "Yes"
    ]
   ],
