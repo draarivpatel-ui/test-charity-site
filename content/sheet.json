@@ -23,7 +23,7 @@
    ],
    [
     "Donate link",
-    "https://example.org/donate"
+    "javascript:alert(1)"
    ],
    [
     "Welcome message",
