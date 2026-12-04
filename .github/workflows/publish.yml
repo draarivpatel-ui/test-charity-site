@@ -1,0 +1,74 @@
+# Builds the website from site/ and the sheet's content, then publishes it on
+# GitHub Pages. Runs on every commit to main (including expiry removals),
+# when someone presses "Run workflow" on main, and from nightly.yml.
+#
+# Safety: the build job can only read the repository; only the deploy job may
+# publish. Actions are pinned to exact commits (the tag is in the comment).
+# Recheck main immediately before deploy. GitHub can replace a pending run;
+# a stale skip tells the admin how to ensure the current tip has a run.
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Check the sheet and build the pages
+        run: node build/build.mjs --out dist
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+          retention-days: 1
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Skip if a newer commit is already on main
+        id: fresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tip=$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/git/ref/heads/main" | python3 -c 'import json,sys; print(json.load(sys.stdin)["object"]["sha"])')
+          if [ -z "$tip" ]; then exit 1; fi
+          if [ "$tip" = "$GITHUB_SHA" ]; then
+            echo "ok=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=no" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipped stale commit $GITHUB_SHA. Check Actions for a run for $tip; if none is active or deployed, use Run workflow on main."
+            echo "Skipped stale commit $GITHUB_SHA. Confirm $tip in the live status.json or run Publish website on main." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - id: deployment
+        if: steps.fresh.outputs.ok == 'yes'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

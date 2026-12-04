@@ -1,0 +1,52 @@
+{
+  "site": "Example Street Pantry (a made-up charity for testing the kit)",
+  "rules_version": "2026-12-04.r4",
+  "timezone": "America/Chicago",
+  "basics": {
+    "tab": "Basics",
+    "items": [
+      { "key": "org_name", "label": "Charity name", "type": "text", "required": true, "max": 80 },
+      { "key": "phone", "label": "Phone number", "type": "phone", "required": true, "placements": 8 },
+      { "key": "email", "label": "Email address", "type": "email", "required": true },
+      { "key": "address", "label": "Street address", "type": "text", "max": 120 },
+      { "key": "donate", "label": "Donate link", "type": "url", "approval": "donate", "required": true, "placements": 3, "hosts": ["example.org", "www.paypal.com"], "addresses": ["https://example.org/donate", "https://www.paypal.com/donate/?hosted_button_id=EXAMPLE"] },
+      { "key": "welcome", "label": "Welcome message", "type": "paragraphs", "required": true, "max": 700 },
+      { "key": "announcement", "label": "Announcement", "type": "text", "max": 160 },
+      { "key": "announcement_link", "label": "Announcement link", "type": "url" },
+      { "key": "announcement_until", "label": "Show announcement until", "type": "date" }
+    ],
+    "optional": [
+      { "show": "Show announcement on website", "keys": ["announcement", "announcement_link", "announcement_until"], "until": "announcement_until" }
+    ]
+  },
+  "lists": [
+    {
+      "key": "hours", "tab": "Hours", "max": 7,
+      "columns": [
+        { "key": "day", "label": "Day", "type": "text", "required": true, "max": 30 },
+        { "key": "hours", "label": "Hours", "type": "text", "required": true, "max": 40 },
+        { "key": "show", "label": "Show on website", "type": "yesno" }
+      ]
+    },
+    {
+      "key": "events", "tab": "Events", "max": 30, "dateKey": "date",
+      "columns": [
+        { "key": "date", "label": "Date", "type": "date", "required": true },
+        { "key": "time", "label": "Time", "type": "text", "max": 40 },
+        { "key": "title", "label": "Event name", "type": "text", "required": true, "max": 90 },
+        { "key": "place", "label": "Where", "type": "text", "max": 120 },
+        { "key": "details", "label": "Details", "type": "text", "max": 300 },
+        { "key": "link", "label": "Sign-up link", "type": "url" },
+        { "key": "show", "label": "Show on website", "type": "yesno" }
+      ]
+    },
+    {
+      "key": "programs", "tab": "Programs", "max": 8,
+      "columns": [
+        { "key": "name", "label": "Program name", "type": "text", "required": true, "max": 60 },
+        { "key": "about", "label": "What it is", "type": "text", "required": true, "max": 280 },
+        { "key": "show", "label": "Show on website", "type": "yesno" }
+      ]
+    }
+  ]
+}

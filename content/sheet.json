@@ -1,0 +1,88 @@
+{
+ "tables": {
+  "Basics": [
+   [
+    "Item",
+    "What the website says"
+   ],
+   [
+    "Charity name",
+    "Test Charity"
+   ],
+   [
+    "Phone number",
+    "(713) 555-0100"
+   ],
+   [
+    "Email address",
+    "hello@example.org"
+   ],
+   [
+    "Street address",
+    "1200 Example Street, Houston, TX 77000"
+   ],
+   [
+    "Donate link",
+    "https://example.org/donate"
+   ],
+   [
+    "Welcome message",
+    "Example Street Pantry hands out fresh and shelf food every week to anyone who walks in.\nWe are run by volunteers from three local churches."
+   ]
+  ],
+  "Hours": [
+   [
+    "Day",
+    "Hours",
+    "Show on website"
+   ],
+   [
+    "Tuesday",
+    "9 am to 12 noon",
+    "Yes"
+   ],
+   [
+    "Saturday",
+    "8 am to 11 am",
+    "Yes"
+   ]
+  ],
+  "Events": [
+   [
+    "Date",
+    "Time",
+    "Event name",
+    "Where",
+    "Details",
+    "Sign-up link",
+    "Show on website"
+   ],
+   [
+    "2026-12-12",
+    "9 am to noon",
+    "Holiday food drive",
+    "Church parking lot",
+    "Bring canned food. Kids welcome.",
+    "https://example.org/signup",
+    "Yes"
+   ]
+  ],
+  "Programs": [
+   [
+    "Program name",
+    "What it is",
+    "Show on website"
+   ],
+   [
+    "Weekly pantry",
+    "Shelf food and fresh produce, every Tuesday and Saturday.",
+    "Yes"
+   ],
+   [
+    "Senior delivery",
+    "Volunteers bring a box of groceries to neighbours who cannot get out.",
+    "Yes"
+   ]
+  ]
+ }
+}

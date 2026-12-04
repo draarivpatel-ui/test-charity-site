@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example Street Pantry</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/past-events.js" data-edit-timezone defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <p class="notice" data-edit-if="basics.announcement" data-edit-until="basics.announcement_until"><span data-edit="basics.announcement">Turkey drive this Saturday: bring a frozen turkey to the church lot.</span> <a data-edit-if="basics.announcement_link" data-edit-href="basics.announcement_link" href="https://example.org/turkeys">Read more</a></p>
+  <header class="masthead">
+    <a class="brand" href="index.html" data-edit="basics.org_name">Example Street Pantry</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="events.html">Events</a>
+      <a class="btn" data-edit-href="basics.donate" href="https://example.org/donate">Donate</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <img class="hero-photo" src="images/shelves.jpg" width="1200" height="800" alt="Volunteers stacking canned food on tall shelves">
+      <div class="hero-copy">
+        <h1>Groceries for neighbours, no questions asked.</h1>
+        <div class="welcome" data-edit="basics.welcome" data-edit-format="paragraphs">
+          <p class="lede">Example Street Pantry hands out fresh and shelf food every week to anyone who walks in.</p>
+          <p class="lede">We are run by volunteers from three local churches.</p>
+        </div>
+        <a class="btn btn-big" title="Give&nbsp;today &rarr; it takes a minute" data-edit-href="basics.donate" href="https://example.org/donate">Give groceries</a>
+      </div>
+    </section>
+
+    <section class="visit" aria-labelledby="visit-h">
+      <h2 id="visit-h">Come by</h2>
+      <div class="visit-grid">
+        <dl class="hours" data-edit-list="hours">
+          <div data-edit-item><dt data-edit-field="day">Tuesday</dt><dd data-edit-field="hours">9 am to 12 noon</dd></div>
+          <div data-edit-empty><dt>Hours</dt><dd>Call to check when we are open.</dd></div>
+        </dl>
+        <address>
+          <span data-edit="basics.address">1200 Example Street, Houston, TX 77000</span><br>
+          <a data-edit-href="basics.phone" href="tel:+17135550100" data-edit="basics.phone">(713) 555-0100</a><br>
+          <a data-edit-href="basics.email" href="mailto:hello@example.org" data-edit="basics.email">hello@example.org</a>
+        </address>
+      </div>
+    </section>
+
+    <section class="programs" aria-labelledby="programs-h">
+      <h2 id="programs-h">What we do</h2>
+      <ul class="program-list" data-edit-list="programs">
+        <li data-edit-item><h3 data-edit-field="name">Weekly pantry</h3><p data-edit-field="about">Shelf food and fresh produce, every Tuesday and Saturday.</p></li>
+        <li data-edit-empty>No programmes are listed right now.</li>
+      </ul>
+    </section>
+
+    <section class="next" aria-labelledby="next-h">
+      <h2 id="next-h">Coming up</h2>
+      <ol class="event-teaser" data-edit-list="events" data-edit-limit="2">
+        <li data-edit-item><time data-edit-field-date="date" data-edit-date-style="short">Dec 12</time> <span data-edit-field="title">Holiday food drive</span></li>
+        <li data-edit-empty>Nothing on the calendar right now. Check back soon.</li>
+      </ol>
+      <p><a href="events.html">All events</a></p>
+    </section>
+
+    <section class="helpers">
+      <img src="images/volunteers.jpg" width="900" height="600" alt="Four volunteers packing grocery bags at a long table" loading="lazy">
+      <p>Want to help? Call us or just show up on a Saturday morning.</p>
+    </section>
+  </main>
+  <footer>
+    <p><span data-edit="basics.org_name">Example Street Pantry</span>. <a data-edit-href="basics.phone" href="tel:+17135550100" data-edit="basics.phone">(713) 555-0100</a></p>
+    <p class="small">A made-up charity used to test the editing kit.</p>
+  </footer>
+</body>
+</html>

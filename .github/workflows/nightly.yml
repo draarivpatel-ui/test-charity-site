@@ -1,0 +1,20 @@
+# Backup daily rebuild if the sheet timer does not remove expired content.
+# 10:17 UTC is 4:17 am in Houston in winter, 5:17 am in
+# summer. GitHub switches scheduled workflows off after 60 days without
+# repository activity, which is why this is only a backup.
+name: Nightly rebuild (backup)
+
+on:
+  schedule:
+    - cron: '17 10 * * *'
+  workflow_dispatch:
+
+# The most the called workflow may use; its jobs narrow this further.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    uses: ./.github/workflows/publish.yml

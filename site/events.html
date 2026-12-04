@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events | Example Street Pantry</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/past-events.js" data-edit-timezone defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="index.html" data-edit="basics.org_name">Example Street Pantry</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="events.html" aria-current="page">Events</a>
+      <a class="btn" data-edit-href="basics.donate" href="https://example.org/donate">Donate</a>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Events</h1>
+    <div class="event-list" data-edit-list="events">
+      <article class="event" data-edit-item>
+        <h2 data-edit-field="title">Holiday food drive</h2>
+        <p class="when"><time data-edit-field-date="date">Saturday, December 12, 2026</time> <span data-edit-field="time">9 am to noon</span></p>
+        <p class="where" data-edit-if-field="place" data-edit-field="place">Church parking lot</p>
+        <p data-edit-if-field="details" data-edit-field="details">Bring canned food. Kids welcome.</p>
+        <p data-edit-if-field="link"><a data-edit-field-href="link" href="https://example.org/signup">Sign up</a></p>
+      </article>
+      <p class="empty" data-edit-empty>Nothing on the calendar right now. Call <a data-edit-href="basics.phone" href="tel:+17135550100" data-edit="basics.phone">(713) 555-0100</a> to ask about volunteering.</p>
+    </div>
+  </main>
+  <footer>
+    <p><span data-edit="basics.org_name">Example Street Pantry</span>. <a data-edit-href="basics.phone" href="tel:+17135550100" data-edit="basics.phone">(713) 555-0100</a></p>
+    <p class="small">A made-up charity used to test the editing kit.</p>
+  </footer>
+</body>
+</html>
